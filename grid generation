@@ -1,0 +1,120 @@
+import java.util.*;
+
+public class GridProgram {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Random random = new Random();
+
+        int N;
+
+        // ---- Step 1: Get valid grid size (N x N) ----
+        while (true) {
+            System.out.print("Enter array size (for NxN array): ");
+            if (sc.hasNextInt()) {
+                N = sc.nextInt();
+                if (N > 0) break; // Valid positive size
+            } else {
+                sc.next(); // Clear invalid input like "abc"
+            }
+            System.out.println("Please enter a valid positive number.");
+        }
+
+        // Create grid
+        int[][] grid = new int[N][N];
+
+        System.out.println("\nGenerated 2D array:\n");
+
+        // ---- Print column headers (00, 01, 02...) ----
+        System.out.print("   ");
+        for (int i = 0; i < N; i++) {
+            System.out.printf("%02d ", i);
+        }
+        System.out.println();
+
+        // ---- Print border line ----
+        printBorder(N);
+
+        // ---- Fill grid with random even numbers 2–20 ----
+        for (int i = 0; i < N; i++) {
+            System.out.printf("%02d | ", i); // row index
+
+            for (int j = 0; j < N; j++) {
+
+                // Generate even number between 2 and 20
+                int num = 2 + random.nextInt(10) * 2;
+                grid[i][j] = num;
+
+                // Print the number neatly
+                System.out.printf("%2d | ", num);
+            }
+
+            System.out.println();
+            printBorder(N);
+        }
+
+        // ---- Step 2: Ask user for number to highlight ----
+        int highlight;
+
+        while (true) {
+            System.out.print("\nEnter a number to highlight (even number 2–20): ");
+            if (sc.hasNextInt()) {
+                highlight = sc.nextInt();
+
+                // ensure it's an even number within range
+                if (highlight >= 2 && highlight <= 20 && highlight % 2 == 0) {
+                    break;
+                }
+            } else {
+                sc.next(); // clear incorrect input
+            }
+
+            System.out.println("Please enter a valid EVEN number between 2 and 20.");
+        }
+
+        // ---- Step 3: Print updated grid with highlights ----
+        System.out.println("\nArray with " + highlight + " highlighted:\n");
+
+        // Column headers again
+        System.out.print("   ");
+        for (int i = 0; i < N; i++) {
+            System.out.printf("%02d ", i);
+        }
+        System.out.println();
+
+        printBorder(N);
+
+        int count = 0;
+
+        for (int i = 0; i < N; i++) {
+
+            System.out.printf("%02d | ", i);
+
+            for (int j = 0; j < N; j++) {
+
+                // highlight matching numbers
+                if (grid[i][j] == highlight) {
+                    System.out.printf("[%2d]| ", highlight);
+                    count++;
+                } else {
+                    System.out.printf("%2d | ", grid[i][j]);
+                }
+            }
+
+            System.out.println();
+            printBorder(N);
+        }
+
+        // ---- Step 4: Show total count ----
+        System.out.println("Number " + highlight + " appeared " + count + " time(s).");
+    }
+
+    // Helper method that prints border lines like the example
+    public static void printBorder(int N) {
+        System.out.print("   ");
+        for (int i = 0; i < N; i++) {
+            System.out.print("+----");
+        }
+        System.out.println("+");
+    }
+}
